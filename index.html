@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Perfumería – Lo tenés, lo pedís</title>
+  <style>
+    /* Tipografías y reset básico */
+    body, html {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #f0f0f0;
+      background-color: #0d1b2a; /* azul oscuro profundo */
+    }
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      background-color: #1b263b; /* tono más claro de azul oscuro */
+      border-bottom: 1px solid #415a77;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 3em;
+      color: #e0e1dd;
+    }
+    header p {
+      margin: 10px 0 0 0;
+      font-size: 1.2em;
+      color: #a9b8d3;
+    }
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    section {
+      margin-bottom: 50px;
+    }
+    h2 {
+      color: #e0e1dd;
+      border-bottom: 2px solid #415a77;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      font-size: 2em;
+    }
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .producto {
+      background-color: #1b263b;
+      border: 1px solid #415a77;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .producto:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+    }
+    .producto img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .producto .info {
+      padding: 15px;
+    }
+    .producto .info h3 {
+      margin: 0;
+      font-size: 1.3em;
+      color: #f0f0f0;
+    }
+    .producto .info p {
+      margin: 8px 0;
+      font-size: 1em;
+      color: #c0c5ce;
+    }
+    .producto .info button {
+      background-color: #e76f51; /* color naranja tirando a cobrizo para contraste */
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background-color 0.3s;
+    }
+    .producto .info button:hover {
+      background-color: #f4a261;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #1b263b;
+      border-top: 1px solid #415a77;
+      color: #a9b8d3;
+    }
+    /* Responsivo */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2em;
+      }
+      .producto img {
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Perfumería</h1>
+    <p>Lo tenés, lo pedís</p>
+  </header>
+
+  <main>
+    <section id="catalogo">
+      <h2>Catálogo de perfumes</h2>
+      <div class="productos">
+        <!-- Perfume ejemplo 1 -->
+        <div class="producto">
+          <img src="ejemplo1.jpg" alt="Perfume Niche Ejemplo">
+          <div class="info">
+            <h3>Perfume Niche Ejemplo</h3>
+            <p>Precio: $2500</p>
+            <button onclick="pedirPorWhatsApp('Perfume Niche Ejemplo', '2500')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+        <!-- Perfume ejemplo 2 -->
+        <div class="producto">
+          <img src="ejemplo2.jpg" alt="Perfume Árabe Ejemplo">
+          <div class="info">
+            <h3>Perfume Árabe Ejemplo</h3>
+            <p>Precio: $1800</p>
+            <button onclick="pedirPorWhatsApp('Perfume Árabe Ejemplo', '1800')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+        <!-- Perfume ejemplo 3 -->
+        <div class="producto">
+          <img src="ejemplo3.jpg" alt="Perfume Comercial Ejemplo">
+          <div class="info">
+            <h3>Perfume Comercial Ejemplo</h3>
+            <p>Precio: $1200</p>
+            <button onclick="pedirPorWhatsApp('Perfume Comercial Ejemplo', '1200')">Pedir por WhatsApp</button>
+          </div>
+        </div>
+        <!-- Podés agregar más productos igual -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Contacto WhatsApp: +5491126180208</p>
+  </footer>
+
+  <script>
+    const miWhats = '+5491126180208'; // Tu número, asegurate que esté correcto
+
+    function pedirPorWhatsApp(producto, precio) {
+      const mensaje = `Hola, quisiera pedir:\nProducto: ${producto}\nPrecio: ${precio}`;
+      const url = `https://api.whatsapp.com/send?phone=${miWhats}&text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
